@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8143
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.paperproductsconvertingschedulinglogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8143")
+  (:iri-base "https://itonami.cloud/ns/paper-products-converting-scheduling-logistics#")
+
+  (class :paper-products-converting-scheduling-logistics/PaperConvertingPlant
+    (:extends [:kotoba/Resource])
+    (:implements [:paper-products-converting-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :paper-products-converting-scheduling-logistics/entityId)
+    (:required [:paper-products-converting-scheduling-logistics/entityId :paper-products-converting-scheduling-logistics/plantName :paper-products-converting-scheduling-logistics/reelCapacity :paper-products-converting-scheduling-logistics/operatingSince :paper-products-converting-scheduling-logistics/isOnline])
+    (:invariant "A plant must have at least one active crew assigned before any converting task can be scheduled.")
+    (:meaning "Physical facility entity that anchors all scheduling and logistics operations."))
+
+  (class :paper-products-converting-scheduling-logistics/MachineOperatorCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:paper-products-converting-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :paper-products-converting-scheduling-logistics/entityId)
+    (:required [:paper-products-converting-scheduling-logistics/entityId :paper-products-converting-scheduling-logistics/crewName :paper-products-converting-scheduling-logistics/shiftStart :paper-products-converting-scheduling-logistics/shiftEnd :paper-products-converting-scheduling-logistics/headcount :paper-products-converting-scheduling-logistics/isOnDuty])
+    (:invariant "Crew headcount must be greater than zero and shiftStart must precede shiftEnd.")
+    (:meaning "Human operator group responsible for executing paper-converting tasks on the plant floor."))
+
+  (class :paper-products-converting-scheduling-logistics/ConvertingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:paper-products-converting-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :paper-products-converting-scheduling-logistics/entityId)
+    (:required [:paper-products-converting-scheduling-logistics/entityId :paper-products-converting-scheduling-logistics/taskDescription :paper-products-converting-scheduling-logistics/priority :paper-products-converting-scheduling-logistics/estimatedDurationMinutes :paper-products-converting-scheduling-logistics/isCompleted])
+    (:invariant "A task cannot be marked isCompleted unless it is first assigned to a crew.")
+    (:meaning "Discrete unit of paper-converting work that drives the governor-gated scheduling pipeline."))
+
+  (class :paper-products-converting-scheduling-logistics/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:paper-products-converting-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :paper-products-converting-scheduling-logistics/entityId)
+    (:required [:paper-products-converting-scheduling-logistics/entityId :paper-products-converting-scheduling-logistics/orderReference :paper-products-converting-scheduling-logistics/materialType :paper-products-converting-scheduling-logistics/quantity :paper-products-converting-scheduling-logistics/requestedDeliveryDate :paper-products-converting-scheduling-logistics/isFulfilled])
+    (:invariant "Quantity must be a positive integer and requestedDeliveryDate must not be in the past.")
+    (:meaning "Supply-chain coordination record ensuring raw material availability for converting operations."))
+
+  (class :paper-products-converting-scheduling-logistics/GovernorDecisionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:paper-products-converting-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :paper-products-converting-scheduling-logistics/entityId)
+    (:required [:paper-products-converting-scheduling-logistics/entityId :paper-products-converting-scheduling-logistics/decisionOutcome :paper-products-converting-scheduling-logistics/governorRationale :paper-products-converting-scheduling-logistics/decidedAt :paper-products-converting-scheduling-logistics/requiresApproval])
+    (:invariant "Once decidedAt is set, decisionOutcome and governorRationale are immutable.")
+    (:meaning "Immutable audit artifact capturing governor-gated decisions in the actor pipeline."))
+
+  (class :paper-products-converting-scheduling-logistics/PhysicsMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:paper-products-converting-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :paper-products-converting-scheduling-logistics/entityId)
+    (:required [:paper-products-converting-scheduling-logistics/entityId :paper-products-converting-scheduling-logistics/measurementType :paper-products-converting-scheduling-logistics/measuredValue :paper-products-converting-scheduling-logistics/unitOfMeasure :paper-products-converting-scheduling-logistics/measuredAt :paper-products-converting-scheduling-logistics/isWithinTolerance])
+    (:invariant "measuredValue must be non-null and isWithinTolerance must be explicitly set at measurement time.")
+    (:meaning "Process-physics sensor data point used by the advisor to validate converting parameters."))
+
+  (relation :paper-products-converting-scheduling-logistics/plantHasCrew
+    (:from :paper-products-converting-scheduling-logistics/PaperConvertingPlant)
+    (:to :paper-products-converting-scheduling-logistics/MachineOperatorCrew)
+    (:foreign-key :paper-products-converting-scheduling-logistics/entityId))
+
+  (relation :paper-products-converting-scheduling-logistics/crewAssignedTask
+    (:from :paper-products-converting-scheduling-logistics/MachineOperatorCrew)
+    (:to :paper-products-converting-scheduling-logistics/ConvertingTask)
+    (:foreign-key :paper-products-converting-scheduling-logistics/entityId))
+
+  (relation :paper-products-converting-scheduling-logistics/plantReceivesSupply
+    (:from :paper-products-converting-scheduling-logistics/PaperConvertingPlant)
+    (:to :paper-products-converting-scheduling-logistics/SupplyOrder)
+    (:foreign-key :paper-products-converting-scheduling-logistics/entityId))
+
+  (relation :paper-products-converting-scheduling-logistics/taskTriggersGovernorReview
+    (:from :paper-products-converting-scheduling-logistics/ConvertingTask)
+    (:to :paper-products-converting-scheduling-logistics/GovernorDecisionRecord)
+    (:foreign-key :paper-products-converting-scheduling-logistics/entityId))
+
+  (relation :paper-products-converting-scheduling-logistics/plantProducesMeasurement
+    (:from :paper-products-converting-scheduling-logistics/PaperConvertingPlant)
+    (:to :paper-products-converting-scheduling-logistics/PhysicsMeasurement)
+    (:foreign-key :paper-products-converting-scheduling-logistics/entityId))
+
+  (action :paper-products-converting-scheduling-logistics/assign-converting-task
+    (:target :paper-products-converting-scheduling-logistics/ConvertingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a new paper-converting task to a machine operator crew with priority and duration."))
+
+  (action :paper-products-converting-scheduling-logistics/complete-converting-task
+    (:target :paper-products-converting-scheduling-logistics/ConvertingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a converting task as completed and record the actual duration."))
+
+  (action :paper-products-converting-scheduling-logistics/submit-supply-order
+    (:target :paper-products-converting-scheduling-logistics/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new supply order for raw materials or finished goods with delivery date."))
+
+  (action :paper-products-converting-scheduling-logistics/record-governor-decision
+    (:target :paper-products-converting-scheduling-logistics/GovernorDecisionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor-gated decision outcome with rationale and approval status."))
+
+  (action :paper-products-converting-scheduling-logistics/log-physics-measurement
+    (:target :paper-products-converting-scheduling-logistics/PhysicsMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a process-physics sensor measurement from the converting plant."))
+
+)
