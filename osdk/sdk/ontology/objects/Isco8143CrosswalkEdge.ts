@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PaperConvertingPlant } from './PaperConvertingPlant.js';
+import type { Isco8143ConceptNode } from './Isco8143ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsMeasurement {
+export namespace Isco8143CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinTolerance'
-    | 'measuredAt'
-    | 'measuredValue'
-    | 'measurementType'
-    | 'unitOfMeasure'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePlant: $SingleLinkAccessor<PaperConvertingPlant>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8143ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace PhysicsMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace PhysicsMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinTolerance'
+     *   display name: 'MappingRelation'
      */
-    readonly isWithinTolerance: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly measurementType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PhysicsMeasurement {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsMeasurement, PhysicsMeasurement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8143CrosswalkEdge, Isco8143CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsMeasurement.Props = keyof PhysicsMeasurement.Props,
-  > = $Osdk.Instance<PhysicsMeasurement, OPTIONS, K>;
+    K extends keyof Isco8143CrosswalkEdge.Props = keyof Isco8143CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8143CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsMeasurement.Props = keyof PhysicsMeasurement.Props,
+    K extends keyof Isco8143CrosswalkEdge.Props = keyof Isco8143CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsMeasurement extends $ObjectTypeDefinition {
+export interface Isco8143CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsMeasurement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8143CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsMeasurement.ObjectSet;
-    props: PhysicsMeasurement.Props;
-    linksType: PhysicsMeasurement.Links;
-    strictProps: PhysicsMeasurement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicsMeasurement';
-    description: 'A sensor or simulation measurement taken from the paper-converting process physics model.';
-    displayName: 'Physics Measurement';
+    objectSet: Isco8143CrosswalkEdge.ObjectSet;
+    props: Isco8143CrosswalkEdge.Props;
+    linksType: Isco8143CrosswalkEdge.Links;
+    strictProps: Isco8143CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8143CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8143 concepts to external registries.';
+    displayName: 'ISCO-8143 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePlant: $ObjectMetadata.Link<PaperConvertingPlant, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8143ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinTolerance'
+       *   display name: 'MappingRelation'
        */
-      isWithinTolerance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementType'
+       *   display name: 'TargetConceptCode'
        */
-      measurementType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'TargetSchemeCode'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsMeasurement';
+    rid: 'ri.Isco8143CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsMeasurement = {
+export const Isco8143CrosswalkEdge = {
   type: 'object',
-  apiName: 'PhysicsMeasurement',
+  apiName: 'Isco8143CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsMeasurement',
+    rid: 'ri.Isco8143CrosswalkEdge',
   },
-} satisfies PhysicsMeasurement & { internalDoNotUseMetadata: { rid: string } } as PhysicsMeasurement;
+} satisfies Isco8143CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8143CrosswalkEdge;
